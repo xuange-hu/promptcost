@@ -25,3 +25,27 @@ jobs:
           python-version: "3.13"
       - run: python -m pip install -e .
       - run: promptcost --input config/promptcost.json --fail-on high
+
+  badge-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -e . pytest
+      # Soft check: README 测试徽章数与 pytest 收集数不一致时只 warning，不红构建，
+      # 但必须让每次日志都看得见。-o addopts= 抵消项目级 addopts="-q"，否则叠加成 -qq
+      # 会吞掉 "N tests collected" 汇总行。
+      - name: README test-count badge matches reality
+        if: runner.os == 'Linux'
+        run: |
+          actual=$(pytest --collect-only -q -o addopts= 2>/dev/null | grep -oE "[0-9]+ tests? collected" | grep -oE "^[0-9]+" || true)
+          claimed=$(grep -oE "tests-[0-9]+%20passing" README.md | grep -oE "[0-9]+" | head -1 || true)
+          echo "collected=${actual:-NOTHING} badge=${claimed:-NONE}"
+          if [ -z "$actual" ]; then
+            echo "::warning::pytest collected nothing - the badge check did not run"
+          elif [ "$actual" != "$claimed" ]; then
+            echo "::warning::README badge says $claimed but pytest collects $actual - update README.md"
+          fi
+

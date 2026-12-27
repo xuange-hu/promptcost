@@ -1,4 +1,7 @@
 # promptcost
+[![Tests](https://img.shields.io/badge/tests-10%20passing-brightgreen.svg)](tests/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org)
 
 **一句话：把 AI CLI 的每次调用按「工具 / 会话 / 项目」记账，用一条命令产出可复核的成本账本，专治「用量配额不透明、不知道哪个工具在烧钱」。**
 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带台账行号与原始数值，可自己回去验证，不是信任。
