@@ -1,0 +1,64 @@
+{
+  "description": "AI CLI call ledger fixture: one quiet session, one over-budget session, one unattributed tool",
+  "rates": {
+    "claude-code": { "input": 3.0e-6, "output": 1.5e-5 },
+    "codex": { "input": 2.0e-6, "output": 8.0e-6 },
+    "gemini-cli": { "input": 0.5e-6, "output": 3.0e-6 }
+  },
+  "calls": [
+    {
+      "tool": "claude-code",
+      "session": "sess-001",
+      "project": "vehsec",
+      "line": 12,
+      "input_tokens": 12000,
+      "output_tokens": 3000,
+      "cost": 0.069
+    },
+    {
+      "tool": "codex",
+      "session": "sess-001",
+      "project": "vehsec",
+      "line": 41,
+      "input_tokens": 8000,
+      "output_tokens": 2000,
+      "cost": 0.016
+    },
+    {
+      "tool": "claude-code",
+      "session": "sess-002",
+      "project": "agent-gate",
+      "line": 7,
+      "input_tokens": 7500000,
+      "output_tokens": 2000000,
+      "cost": 33.75
+    },
+    {
+      "tool": "claude-code",
+      "session": "sess-002",
+      "project": "agent-gate",
+      "line": 23,
+      "input_tokens": 3200000,
+      "output_tokens": 950000,
+      "cost": 14.4
+    },
+    {
+      "tool": "gemini-cli",
+      "session": "sess-003",
+      "project": null,
+      "line": 3,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost": 0.0
+    },
+    {
+      "tool": "codex",
+      "session": "sess-004",
+      "project": "mcpkit",
+      "line": 9,
+      "input_tokens": 5000,
+      "output_tokens": null,
+      "cost": 0.01
+    }
+  ]
+}
